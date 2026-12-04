@@ -127,7 +127,7 @@
 
 (function () {
     const toast = document.getElementById('toast-atualizacao');
-    const fecharToast = document.querySelector('.toast-fechar');
+    const fecharToast = toast ? toast.querySelector('.toast-fechar') : null;
     const storageKey = 'toastAtualizacaoExibicoes';
     const maxExibicoes = 3;
 
@@ -173,3 +173,24 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+
+(function () {
+    const toast = document.getElementById('toast-aviso');
+    const fecharToast = toast ? toast.querySelector('.toast-fechar') : null;
+
+    if (!toast) {
+        return;
+    }
+
+    toast.classList.add('visible');
+
+    window.setTimeout(() => {
+        toast.classList.remove('visible');
+    }, 20000);
+
+    if (fecharToast) {
+        fecharToast.addEventListener('click', () => {
+            toast.classList.remove('visible');
+        });
+    }
+})();

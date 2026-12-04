@@ -401,6 +401,51 @@ footer {
     padding: 0;
 }
 
+.toast-aviso {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(420px, calc(100vw - 24px));
+    background: linear-gradient(135deg, #a31f1f, #8c1717);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 28px 54px 28px 28px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    z-index: 9999;
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 20px));
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast-aviso.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+}
+
+.toast-aviso strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+    font-family: "Montenegrin Gothic One", serif;
+    letter-spacing: 0.02em;
+}
+
+.toast-aviso p,
+.toast-aviso li {
+    font-family: "Roboto", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.toast-aviso ol {
+    margin: 10px 0 0 18px;
+    padding: 0;
+}
+
 .toast-fechar {
     position: absolute;
     top: 8px;
@@ -515,6 +560,12 @@ footer {
         left: 10px;
         width: auto;
         bottom: 10px;
+        padding-right: 38px;
+    }
+
+    .toast-aviso {
+        left: 50%;
+        width: calc(100vw - 24px);
         padding-right: 38px;
     }
 

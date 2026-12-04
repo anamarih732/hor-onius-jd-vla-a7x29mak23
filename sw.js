@@ -1,4 +1,4 @@
-const CACHE_NAME = "meu-app-v4";
+const CACHE_NAME = "meu-app-v6";
 
 const ARQUIVOS = [
   "./",
@@ -44,29 +44,20 @@ self.addEventListener("fetch", (event) => {
   const requisicao = event.request;
   const url = new URL(requisicao.url);
 
-  if (
-    requisicao.method !== "GET" ||
-    url.origin !== self.location.origin
-  ) {
+  if (requisicao.method !== "GET" || url.origin !== self.location.origin) {
     return;
   }
 
   event.respondWith(
-    caches.match(requisicao).then(async (arquivoSalvo) => {
-      if (arquivoSalvo) {
-        return arquivoSalvo;
-      }
-
-      try {
-        return await fetch(requisicao);
-      } catch {
-        if (requisicao.mode === "navigate") {
-          return await caches.match("./index.html")
-            || Response.error();
-        }
-
-        return Response.error();
-      }
-    })
+    fetch(requisicao)
+      .then((resposta) => {
+        const copia = resposta.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(requisicao, copia));
+        return resposta;
+      })
+      .catch(() => caches.match(requisicao).then((arquivoSalvo) =>
+        arquivoSalvo
+        || (requisicao.mode === "navigate" ? caches.match("./index.html") : Response.error())
+      ))
   );
 });
