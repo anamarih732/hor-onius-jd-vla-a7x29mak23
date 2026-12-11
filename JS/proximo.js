@@ -174,7 +174,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-(function () {
+/*(function () {
     const toast = document.getElementById('toast-aviso');
     const fecharToast = toast ? toast.querySelector('.toast-fechar') : null;
 
@@ -193,4 +193,4 @@ if ("serviceWorker" in navigator) {
             toast.classList.remove('visible');
         });
     }
-})();
+})(); */
